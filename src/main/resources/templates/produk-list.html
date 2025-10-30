@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Produk (CRUD)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { width: 600px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .action-links a { margin-right: 10px; text-decoration: none; }
+        .add-link { margin-bottom: 15px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Soal 3: CRUD Sederhana Produk</h2>
+        
+        <a th:href="@{/produk/baru}" class="add-link">Tambah Produk Baru</a>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Produk</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prod : ${semuaProduk}">
+                    <td th:text="${prod.id}">1</td>
+                    <td th:text="${prod.nama}">Nama Produk</td>
+                    <td th:text="${prod.harga}">0</td>
+                    <td class="action-links">
+                        <a th:href="@{/produk/edit/{id}(id=${prod.id})}">Edit</a>
+                        
+                        <a th:href="@{/produk/hapus/{id}(id=${prod.id})}">Hapus</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

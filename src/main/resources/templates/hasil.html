@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Perhitungan</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .hasil { width: 300px; padding: 20px; border-radius: 8px; background-color: #f0f8ff; }
+        h2 { color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="hasil">
+        <h2 th:text="${jenisHasil}">JENIS BANGUN</h2>
+
+        <p>Panjang: <span th:text="${panjangHasil}">0</span></p>
+        <p>Lebar: <span th:text="${lebarHasil}">0</span></p>
+
+        <hr>
+
+        <p><strong>Luas:</strong> <span th:text="${luasHasil}">0</span></p>
+        <p><strong>Keliling:</strong> <span th:text="${kelilingHasil}">0</span></p>
+
+        <br>
+        <a href="/PersegiPanjang">Hitung Lagi</a>
+    </div>
+</body>
+</html>
